@@ -292,33 +292,51 @@ def esquema_micela_mixta(cx=0, cy=0, radio=68):
     </g>
     """
 
-def esquema_lipoproteina(cx=0, cy=0, radio=68, tipo="QUILOMICRÓN", apoproteina="ApoB-48", color_apo="#dc2626"):
+def esquema_lipoproteina(
+    cx=0,
+    cy=0,
+    radio=68,
+    tipo="QUILOMICRÓN",
+    apoproteina="ApoB-48",
+    color_apo="#dc2626",
+    nucleo="Núcleo: TAG + Ésteres",
+    monocapa="Monocapa: PL + Colest.",
+    color_nucleo="#ea580c",
+    fill_nucleo="#fef3c7",
+):
+    compact = radio <= 54
+    fs_tipo = "10.2" if compact else "11.5"
+    fs_nuc = "8.2" if compact else "9.2"
+    fs_mono = "7.4" if compact else "8.2"
+    apo_w = max(70, len(apoproteina) * 7 + 16)
+    apo_x = -apo_w / 2
+    r_inner = max(radio - 10, 24)
     return f"""
     <g class="esquema-lipoproteina" transform="translate({cx}, {cy})">
-      <circle cx="0" cy="0" r="{radio}" fill="#f8fafc" stroke="#0284c7" stroke-width="2.6"/>
-      <circle cx="0" cy="0" r="{radio - 12}" fill="#fef3c7" stroke="#ea580c" stroke-width="1.8" stroke-dasharray="4 3"/>
+      <circle cx="0" cy="0" r="{radio}" fill="#f8fafc" stroke="#0284c7" stroke-width="2.4"/>
+      <circle cx="0" cy="0" r="{r_inner}" fill="{fill_nucleo}" stroke="{color_nucleo}" stroke-width="1.7" stroke-dasharray="4 3"/>
       
-      <g fill="#38bdf8" stroke="#0284c7" stroke-width="1.2">
-        <circle cx="0" cy="{-radio}" r="4"/>
-        <circle cx="{radio*0.7}" cy="{-radio*0.7}" r="4"/>
-        <circle cx="{radio}" cy="0" r="4"/>
-        <circle cx="{radio*0.7}" cy="{radio*0.7}" r="4"/>
-        <circle cx="0" cy="{radio}" r="4"/>
-        <circle cx="{-radio*0.7}" cy="{radio*0.7}" r="4"/>
-        <circle cx="{-radio}" cy="0" r="4"/>
-        <circle cx="{-radio*0.7}" cy="{-radio*0.7}" r="4"/>
+      <g fill="#38bdf8" stroke="#0284c7" stroke-width="1.1">
+        <circle cx="0" cy="{-radio}" r="3.6"/>
+        <circle cx="{radio*0.7}" cy="{-radio*0.7}" r="3.6"/>
+        <circle cx="{radio}" cy="0" r="3.6"/>
+        <circle cx="{radio*0.7}" cy="{radio*0.7}" r="3.6"/>
+        <circle cx="0" cy="{radio}" r="3.6"/>
+        <circle cx="{-radio*0.7}" cy="{radio*0.7}" r="3.6"/>
+        <circle cx="{-radio}" cy="0" r="3.6"/>
+        <circle cx="{-radio*0.7}" cy="{-radio*0.7}" r="3.6"/>
       </g>
       
-      <g fill="#92400e" font-family="'Inter', sans-serif" text-anchor="middle">
-        <text x="0" y="-8" font-size="12" font-weight="900" fill="#0f172a">{tipo}</text>
-        <text x="0" y="8" font-size="9.5" font-weight="800" fill="#ea580c">Núcleo: TAG + Ésteres</text>
-        <text x="0" y="22" font-size="8.5" font-weight="700" fill="#64748b">Monocapa: PL + Colesterol</text>
+      <g font-family="'Inter', sans-serif" text-anchor="middle">
+        <text x="0" y="-8" font-size="{fs_tipo}" font-weight="900" fill="#0f172a">{tipo}</text>
+        <text x="0" y="7" font-size="{fs_nuc}" font-weight="800" fill="{color_nucleo}">{nucleo}</text>
+        <text x="0" y="20" font-size="{fs_mono}" font-weight="700" fill="#64748b">{monocapa}</text>
       </g>
       
       <path d="M {-radio*0.85} {-radio*0.4} C {-radio*0.3} {-radio*1.08} {radio*0.3} {-radio*1.08} {radio*0.85} {-radio*0.4}" 
-            fill="none" stroke="{color_apo}" stroke-width="6" stroke-linecap="round"/>
-      <rect x="-35" y="{-radio - 20}" width="70" height="17" rx="4" fill="{color_apo}" stroke="#0f172a" stroke-width="1.3"/>
-      <text x="0" y="{-radio - 8}" font-family="'JetBrains Mono', monospace" font-size="9" font-weight="900" fill="#ffffff" text-anchor="middle">{apoproteina}</text>
+            fill="none" stroke="{color_apo}" stroke-width="5.5" stroke-linecap="round"/>
+      <rect x="{apo_x:.1f}" y="{-radio - 19}" width="{apo_w}" height="16" rx="4" fill="{color_apo}" stroke="#0f172a" stroke-width="1.2"/>
+      <text x="0" y="{-radio - 8}" font-family="'JetBrains Mono', monospace" font-size="8.6" font-weight="900" fill="#ffffff" text-anchor="middle">{apoproteina}</text>
     </g>
     """
 

@@ -313,13 +313,45 @@ def construir_banda_izquierda():
     # Enterocito anatómico
     p.append(ea.esquema_enterocito(x=-690, y=720, w=620, h=360))
 
-    # Quilomicrón naciente
-    p.append(ea.esquema_lipoproteina(cx=-480, cy=1170, radio=66, tipo="QUILOMICRÓN", apoproteina="ApoB-48", color_apo="#dc2626"))
-    
-    # Canal linfático hacia el torrente vascular continuo (Y=350)
+    # Quilomicrón naciente (TAG exógenos) + 3 pasos vasculares de la Vía Exógena
+    p.append(ea.esquema_lipoproteina(
+        cx=-652, cy=1178, radio=56,
+        tipo="QUILOMICRÓN",
+        apoproteina="ApoB-48",
+        color_apo="#dc2626",
+        nucleo="Núcleo: TAG exógenos",
+        monocapa="Dieta · >85% TAG",
+        color_nucleo="#ea580c",
+        fill_nucleo="#ffedd5",
+    ))
+
+    # Tarjeta con los 3 pasos vasculares de la Vía Exógena (Sangre -> Capilares -> Hígado)
+    p.append("""
+    <g id="via_exogena_quilomicron_pasos" transform="translate(-578, 1094)">
+      <rect x="0" y="0" width="318" height="164" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+      <rect x="10" y="8" width="298" height="20" rx="6" fill="#0d9488"/>
+      <text x="159" y="21.5" font-family="'Inter', sans-serif" font-size="9.2" font-weight="900" fill="#ffffff" text-anchor="middle">VÍA EXÓGENA EN SANGRE (QUILOMICRÓN ➔ HÍGADO)</text>
+
+      <text x="12" y="45" font-family="'Inter', sans-serif" font-size="8.8" font-weight="800" fill="#0f766e">1. Préstamo desde HDL:</text>
+      <text x="12" y="57" font-family="'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#0f172a">En sangre recibe <tspan font-weight="800" fill="#059669">Apo C-II</tspan> y <tspan font-weight="800" fill="#7c3aed">Apo E</tspan> desde las HDL.</text>
+
+      <text x="12" y="75" font-family="'Inter', sans-serif" font-size="8.8" font-weight="800" fill="#1d4ed8">2. Descarga en capilares (LPL):</text>
+      <text x="12" y="87" font-family="'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#0f172a"><tspan font-weight="800" fill="#059669">Apo C-II</tspan> activa la <tspan font-weight="800" fill="#1d4ed8">LPL</tspan> endotelial (músculo, corazón,</text>
+      <text x="12" y="99" font-family="'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#0f172a">adiposo) ➔ libera <tspan font-weight="800" fill="#ea580c">AG libres + glicerol</tspan>.</text>
+
+      <text x="12" y="117" font-family="'Inter', sans-serif" font-size="8.8" font-weight="800" fill="#7c3aed">3. Retorno al hígado (Remanente):</text>
+      <text x="12" y="129" font-family="'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#0f172a">Sin TAG ➔ <tspan font-weight="800" fill="#b45309">Remanente</tspan> (rico en ésteres de colest.)</text>
+      <text x="12" y="141" font-family="'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#0f172a">captado en hígado por endocitosis vía <tspan font-weight="800" fill="#7c3aed">Receptor Apo E</tspan>.</text>
+
+      <text x="159" y="156" font-family="'JetBrains Mono', monospace" font-size="7.8" font-weight="800" fill="#0f766e" text-anchor="middle">➔ Enlaza con Vía 22 (Transporte Lipoproteico)</text>
+    </g>
+    """)
+
+    # Flecha corta Quilomicrón -> tarjeta vascular y canal linfático hacia el torrente vascular (Y=418)
     p.append("""
     <g id="drenaje_linfatico_a_sangre">
-      <path d="M -410 1170 C -150 1170, -70 560, -70 418" fill="none" stroke="#16a34a" stroke-width="3.5" stroke-dasharray="8 5" marker-end="url(#arrowGreen)"/>
+      <line x1="-596" y1="1178" x2="-580" y2="1178" stroke="#0d9488" stroke-width="2.4" marker-end="url(#arrowTeal)"/>
+      <path d="M -260 1120 C -130 1070, -70 580, -70 418" fill="none" stroke="#16a34a" stroke-width="3.2" stroke-dasharray="8 5" marker-end="url(#arrowGreen)"/>
       <rect x="-240" y="445" width="150" height="34" rx="6" fill="#f0fdf4" stroke="#16a34a" stroke-width="1.8"/>
       <text x="-165" y="461" font-family="'Inter', sans-serif" font-size="9.5" font-weight="900" fill="#15803d" text-anchor="middle">CONDUCTO TORÁCICO</text>
       <text x="-165" y="473" font-family="'Inter', sans-serif" font-size="8" font-weight="700" fill="#166534" text-anchor="middle">Drenaje linfático ➔ Sangre</text>
@@ -483,47 +515,149 @@ def construir_banda_derecha():
     p = ['<g id="ampliacion_tematica_derecha">']
 
     # -------------------------------------------------------------------------
-    # VÍA 22: CASCADA DE LIPOPROTEÍNAS PLASMÁTICAS Y TRANSPORTE REVERSO
+    # VÍA 22: CASCADA DE LIPOPROTEÍNAS PLASMÁTICAS Y TRANSPORTE REVERSO (3 EJES)
     # -------------------------------------------------------------------------
     p.append('<g id="ruta_lipoproteinas" class="ruta-metabolica">')
-    p.append(encabezado_via(5850, 480, 22, "LIPOPROTEÍNAS PLASMÁTICAS Y TRANSPORTE REVERSO", "VLDL ➔ IDL ➔ LDL (LDLR) • HDL y Transporte Reverso de Colesterol (SR-B1)", color="#2563eb"))
+    p.append(encabezado_via(5850, 466, 22, "LIPOPROTEÍNAS PLASMÁTICAS Y TRANSPORTE REVERSO", "3 Ejes Funcionales: Vía Exógena (Quilomicrón) • Vía Endógena (VLDL ➔ IDL ➔ LDL) • Reverso (HDL)", color="#2563eb"))
 
-    p.append(ea.esquema_lipoproteina(cx=6020, cy=610, radio=66, tipo="VLDL HEPÁTICA", apoproteina="ApoB-100", color_apo="#dc2626"))
-    p.append(ea.esquema_lipoproteina(cx=6380, cy=610, radio=58, tipo="LDL (COLESTEROL)", apoproteina="ApoB-100", color_apo="#dc2626"))
-
+    # EJE 1: VÍA EXÓGENA (barra resumen enlazada con Vía 18)
     p.append("""
-    <g id="rx_lpl_lh" transform="translate(6120, 560)">
-      <path d="M -30 50 L 50 50" fill="none" stroke="#2563eb" stroke-width="3" marker-end="url(#arrowBlue)"/>
-      <rect x="-10" y="10" width="80" height="30" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
-      <text x="30" y="28" font-family="'Inter', sans-serif" font-size="9.5" font-weight="900" fill="#1d4ed8" text-anchor="middle">LPL + LH</text>
-      <text x="30" y="66" font-family="'Inter', sans-serif" font-size="9" font-weight="700" fill="#64748b" text-anchor="middle">Pérdida TAG</text>
+    <g id="eje_1_via_exogena" transform="translate(5822, 496)">
+      <rect x="0" y="0" width="716" height="62" rx="10" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+      <rect x="10" y="8" width="218" height="19" rx="9" fill="#0d9488"/>
+      <text x="119" y="21" font-family="'Inter', sans-serif" font-size="9.2" font-weight="900" fill="#ffffff" text-anchor="middle">1. VÍA EXÓGENA (Intestino ➔ Hígado)</text>
+      <rect x="572" y="8" width="134" height="19" rx="9" fill="#ccfbf1" stroke="#0d9488" stroke-width="1.1"/>
+      <text x="639" y="20.5" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="800" fill="#0f766e" text-anchor="middle">Conexión Vía 18</text>
+
+      <rect x="12" y="33" width="152" height="22" rx="5" fill="#ffffff" stroke="#ea580c" stroke-width="1.3"/>
+      <text x="88" y="47.5" font-family="'Inter', sans-serif" font-size="8.6" font-weight="800" fill="#c2410c" text-anchor="middle">Quilomicrón (ApoB-48 · TAG)</text>
+      <line x1="164" y1="44" x2="184" y2="44" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+
+      <rect x="188" y="33" width="144" height="22" rx="5" fill="#ffffff" stroke="#059669" stroke-width="1.3"/>
+      <text x="260" y="47.5" font-family="'Inter', sans-serif" font-size="8.5" font-weight="800" fill="#047857" text-anchor="middle">+ Apo C-II / Apo E (HDL)</text>
+      <line x1="332" y1="44" x2="352" y2="44" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+
+      <rect x="356" y="33" width="148" height="22" rx="5" fill="#eff6ff" stroke="#2563eb" stroke-width="1.3"/>
+      <text x="430" y="47.5" font-family="'Inter', sans-serif" font-size="8.5" font-weight="800" fill="#1d4ed8" text-anchor="middle">Capilares: LPL (+ Apo C-II)</text>
+      <line x1="504" y1="44" x2="524" y2="44" stroke="#0d9488" stroke-width="2" marker-end="url(#arrowTeal)"/>
+
+      <rect x="528" y="33" width="178" height="22" rx="5" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.3"/>
+      <text x="617" y="47.5" font-family="'Inter', sans-serif" font-size="8.5" font-weight="800" fill="#6d28d9" text-anchor="middle">Remanente ➔ Hígado (Apo E)</text>
     </g>
     """)
+
+    # EJE 2: VÍA ENDÓGENA (VLDL -> IDL -> LDL -> LDLR)
+    p.append("""
+    <g id="eje_2_via_endogena_marco">
+      <rect x="5822" y="568" width="716" height="354" rx="12" fill="rgba(239, 246, 255, 0.35)" stroke="#2563eb" stroke-width="1.6"/>
+      <rect x="5832" y="576" width="268" height="20" rx="9" fill="#2563eb"/>
+      <text x="5966" y="589.5" font-family="'Inter', sans-serif" font-size="9.2" font-weight="900" fill="#ffffff" text-anchor="middle">2. VÍA ENDÓGENA (Hígado ➔ Tejidos Periféricos)</text>
+    </g>
+    """)
+
+    # Partícula 1: VLDL Hepática (rica en TAG endógenos)
+    p.append(ea.esquema_lipoproteina(
+        cx=5914, cy=676, radio=54,
+        tipo="VLDL HEPÁTICA",
+        apoproteina="ApoB-100",
+        color_apo="#dc2626",
+        nucleo="Núcleo: TAG endógenos",
+        monocapa="Hígado · rica en TAG",
+        color_nucleo="#ea580c",
+        fill_nucleo="#ffedd5",
+    ))
+
+    # Flecha 1: VLDL -> IDL por LPL (+ Apo C-II)
+    p.append("""
+    <g id="rx_lpl_vldl_idl" transform="translate(5972, 626)">
+      <path d="M 4 50 L 146 50" fill="none" stroke="#2563eb" stroke-width="2.8" marker-end="url(#arrowBlue)"/>
+      <rect x="14" y="10" width="122" height="30" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="75" y="23" font-family="'Inter', sans-serif" font-size="9.2" font-weight="900" fill="#1d4ed8" text-anchor="middle">LPL (+ Apo C-II)</text>
+      <text x="75" y="35" font-family="'Inter', sans-serif" font-size="7.8" font-weight="700" fill="#059669" text-anchor="middle">Activador obligatorio</text>
+      <text x="75" y="65" font-family="'Inter', sans-serif" font-size="8.4" font-weight="800" fill="#64748b" text-anchor="middle">Pérdida de TAG</text>
+      <text x="75" y="76" font-family="'Inter', sans-serif" font-size="7.8" font-weight="700" fill="#64748b" text-anchor="middle">en circulación</text>
+    </g>
+    """)
+
+    # Partícula 2 (NUEVA): IDL intermedia (precursor directo de LDL)
+    p.append(ea.esquema_lipoproteina(
+        cx=6180, cy=676, radio=48,
+        tipo="IDL",
+        apoproteina="ApoB-100 / E",
+        color_apo="#7c3aed",
+        nucleo="TAG ↓ · Ésteres ↑",
+        monocapa="Precursor de LDL",
+        color_nucleo="#b45309",
+        fill_nucleo="#fef3c7",
+    ))
+
+    # Flecha 2: IDL -> LDL por LH (Lipasa Hepática)
+    p.append("""
+    <g id="rx_lh_idl_ldl" transform="translate(6232, 626)">
+      <path d="M 4 50 L 140 50" fill="none" stroke="#2563eb" stroke-width="2.8" marker-end="url(#arrowBlue)"/>
+      <rect x="12" y="10" width="120" height="30" rx="6" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="72" y="23" font-family="'Inter', sans-serif" font-size="9.2" font-weight="900" fill="#1d4ed8" text-anchor="middle">LH (Lipasa Hep.)</text>
+      <text x="72" y="35" font-family="'Inter', sans-serif" font-size="7.8" font-weight="700" fill="#64748b" text-anchor="middle">Remodelado final</text>
+      <text x="72" y="65" font-family="'Inter', sans-serif" font-size="8.4" font-weight="800" fill="#64748b" text-anchor="middle">Pérdida TAG + Apo E</text>
+      <text x="72" y="76" font-family="'Inter', sans-serif" font-size="7.8" font-weight="700" fill="#7c3aed" text-anchor="middle">(o captación hepática)</text>
+    </g>
+    """)
+
+    # Partícula 3: LDL (núcleo rico en ésteres de colesterol)
+    p.append(ea.esquema_lipoproteina(
+        cx=6436, cy=676, radio=48,
+        tipo="LDL",
+        apoproteina="ApoB-100",
+        color_apo="#dc2626",
+        nucleo="Ésteres de Colest.",
+        monocapa="Destino: Periferia",
+        color_nucleo="#b91c1c",
+        fill_nucleo="#fee2e2",
+    ))
 
     # Endocitosis de LDL mediada por Receptor (LDLR)
     p.append("""
-    <g id="rx_ldlr_endocitosis" transform="translate(5860, 720)">
-      <rect x="0" y="0" width="650" height="145" rx="10" fill="#f8fafc" stroke="#2563eb" stroke-width="2"/>
-      <text x="325" y="26" font-family="'Inter', sans-serif" font-size="13" font-weight="900" fill="#1d4ed8" text-anchor="middle">ENDOCITOSIS DE LDL MEDIADA POR RECEPTOR (LDLR)</text>
-      <text x="325" y="50" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">1. ApoB-100 se une al Receptor LDLR en fositas recubiertas de clatrina</text>
-      <text x="325" y="72" font-family="'Inter', sans-serif" font-size="11" font-weight="700" fill="#0f172a" text-anchor="middle">2. Degradación lisosómica: Libera Colesterol Libre Intracelular</text>
-      <line x1="30" y1="84" x2="620" y2="84" stroke="#cbd5e1" stroke-width="1.5"/>
-      <text x="325" y="104" font-family="'Inter', sans-serif" font-size="11" font-weight="900" fill="#dc2626" text-anchor="middle">Efecto del Colesterol Libre Intracelular:</text>
-      <text x="325" y="126" font-family="'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#0f172a" text-anchor="middle">↓ HMG-CoA Reductasa  |  ↓ Síntesis LDLR (SREBP-2)  |  ↑ ACAT (Ésteres de colesterilo)</text>
+    <g id="rx_ldlr_endocitosis" transform="translate(5838, 766)">
+      <rect x="0" y="0" width="684" height="142" rx="10" fill="#ffffff" stroke="#2563eb" stroke-width="1.8"/>
+      <text x="342" y="24" font-family="'Inter', sans-serif" font-size="12.5" font-weight="900" fill="#1d4ed8" text-anchor="middle">ENDOCITOSIS DE LDL MEDIADA POR RECEPTOR (LDLR)</text>
+      <text x="342" y="46" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">1. ApoB-100 se une al Receptor LDLR en fositas recubiertas de clatrina (tejidos periféricos e hígado)</text>
+      <text x="342" y="67" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">2. Degradación lisosómica: Libera Colesterol Libre Intracelular</text>
+      <line x1="26" y1="80" x2="658" y2="80" stroke="#cbd5e1" stroke-width="1.4"/>
+      <text x="342" y="99" font-family="'Inter', sans-serif" font-size="10.5" font-weight="900" fill="#dc2626" text-anchor="middle">Efecto del Colesterol Libre Intracelular:</text>
+      <text x="342" y="121" font-family="'Inter', sans-serif" font-size="10.2" font-weight="800" fill="#0f172a" text-anchor="middle">↓ HMG-CoA Reductasa  |  ↓ Síntesis LDLR (SREBP-2)  |  ↑ ACAT (esterifica colesterol INTRACELULAR)</text>
     </g>
     """)
 
-    # HDL y Transporte Reverso de Colesterol
-    p.append(ea.esquema_lipoproteina(cx=6020, cy=970, radio=52, tipo="HDL MADURA", apoproteina="ApoA-I", color_apo="#059669"))
-    
+    # EJE 3: TRANSPORTE REVERSO DE COLESTEROL (HDL)
     p.append("""
-    <g id="rx_transporte_reverso_hdl" transform="translate(6120, 900)">
-      <rect x="0" y="0" width="390" height="140" rx="10" fill="#f0fdf4" stroke="#059669" stroke-width="2"/>
-      <text x="195" y="26" font-family="'Inter', sans-serif" font-size="12.5" font-weight="900" fill="#047857" text-anchor="middle">TRANSPORTE REVERSO DE COLESTEROL (HDL)</text>
-      <text x="195" y="50" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">1. ApoA-I capta colesterol periférico vía ABCA1 / ABCG1</text>
-      <text x="195" y="72" font-family="'Inter', sans-serif" font-size="10.5" font-weight="800" fill="#059669" text-anchor="middle">2. LCAT (activada por ApoA-I) esterifica el colesterol hacia el núcleo</text>
-      <text x="195" y="94" font-family="'Inter', sans-serif" font-size="10.5" font-weight="700" fill="#0f172a" text-anchor="middle">3. Captación selectiva hepática mediante Receptor SR-B1</text>
-      <text x="195" y="118" font-family="'Inter', sans-serif" font-size="10" font-weight="900" fill="#047857" text-anchor="middle">➔ Excreción hepática como Sales Biliares en bilis</text>
+    <g id="eje_3_transporte_reverso_marco">
+      <rect x="5822" y="930" width="716" height="170" rx="12" fill="#f0fdf4" stroke="#059669" stroke-width="1.8"/>
+      <rect x="5832" y="938" width="292" height="20" rx="9" fill="#059669"/>
+      <text x="5978" y="951.5" font-family="'Inter', sans-serif" font-size="9.2" font-weight="900" fill="#ffffff" text-anchor="middle">3. TRANSPORTE REVERSO (Periferia ➔ Hígado)</text>
+    </g>
+    """)
+
+    p.append(ea.esquema_lipoproteina(
+        cx=5914, cy=1030, radio=48,
+        tipo="HDL MADURA",
+        apoproteina="ApoA-I",
+        color_apo="#059669",
+        nucleo="Ésteres (LCAT)",
+        monocapa="Recoge Colest. libre",
+        color_nucleo="#047857",
+        fill_nucleo="#d1fae5",
+    ))
+
+    p.append("""
+    <g id="rx_transporte_reverso_hdl" transform="translate(5986, 964)">
+      <rect x="0" y="0" width="538" height="126" rx="9" fill="#ffffff" stroke="#10b981" stroke-width="1.5"/>
+      <text x="269" y="21" font-family="'Inter', sans-serif" font-size="11.2" font-weight="900" fill="#047857" text-anchor="middle">TRANSPORTE REVERSO DE COLESTEROL (HDL)</text>
+      <text x="269" y="40" font-family="'Inter', sans-serif" font-size="9.8" font-weight="700" fill="#0f172a" text-anchor="middle">1. ApoA-I capta colesterol libre periférico vía ABCA1 / ABCG1</text>
+      <text x="269" y="57" font-family="'Inter', sans-serif" font-size="9.8" font-weight="800" fill="#059669" text-anchor="middle">2. LCAT (en plasma, activada por ApoA-I) esterifica el colesterol hacia el núcleo</text>
+      <text x="269" y="74" font-family="'Inter', sans-serif" font-size="9.8" font-weight="700" fill="#0f172a" text-anchor="middle">3. Captación selectiva hepática vía Receptor SR-B1 ➔ Excreción como Sales Biliares</text>
+      <rect x="14" y="86" width="510" height="30" rx="6" fill="#dcfce7" stroke="#16a34a" stroke-width="1.3"/>
+      <text x="269" y="100" font-family="'Inter', sans-serif" font-size="8.8" font-weight="900" fill="#166534" text-anchor="middle">★ CLAVE DE EXAMEN (LCAT vs. ACAT): Ambas esterifican colesterol en sitios distintos</text>
+      <text x="269" y="111.5" font-family="'Inter', sans-serif" font-size="8.4" font-weight="800" fill="#0f172a" text-anchor="middle">LCAT = en PLASMA (superficie de HDL)   ≠   ACAT = INTRACELULAR (REL, almacén celular)</text>
     </g>
     """)
     p.append('</g>')
