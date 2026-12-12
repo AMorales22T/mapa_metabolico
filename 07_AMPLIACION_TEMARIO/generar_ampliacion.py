@@ -532,36 +532,128 @@ def construir_banda_derecha():
     # VÍA 23: BIOSÍNTESIS DE TRIACILGLICEROLES Y FOSFOLÍPIDOS DE MEMBRANA
     # -------------------------------------------------------------------------
     p.append('<g id="ruta_sintesis_tag_fosfolipidos" class="ruta-metabolica">')
-    p.append(encabezado_via(5850, 1130, 23, "BIOSÍNTESIS DE TRIACILGLICEROLES Y FOSFOLÍPIDOS", "Vía de Kennedy • Glicerol-3-P ➔ LPA ➔ PA ➔ DAG ➔ TAG / Fosfolípidos de Bicapa", color="#7c3aed"))
+    p.append(encabezado_via(5850, 1122, 23, "BIOSÍNTESIS DE TRIACILGLICEROLES Y FOSFOLÍPIDOS", "Vía de Kennedy y Estrategia CDP-DAG • Glicerol-3-P ➔ LPA ➔ PA ➔ DAG / CDP-DAG", color="#7c3aed"))
 
-    p.append(nodo_libre(5880, 1240, "Glicerol-3-Fosfato", "3C", ea.GLICEROL_ESTRUCTURA, "m_der_g3p", dx=140, dy=20, detalle="Desde DHAP o Glicerol libre"))
-    p.append(reaccion_flecha(6020, 1350, 70, "GPAT (Glicerol-3-P Aciltransferasa)", entra="+ Acil-CoA", sale="+ CoA-SH", ec="EC 2.3.1.15", color="#7c3aed", id_rx="rx_gpat"))
-    
-    p.append(nodo_libre(5880, 1450, "Lisofosfatidato (LPA)", "1-Acil", ea.LISOFOSFATIDATO, "m_der_lpa", dx=190, dy=20, detalle="Intermediario monoacilado"))
-    p.append(reaccion_flecha(6020, 1570, 70, "AGPAT (Acilglicerol-P Aciltransferasa)", entra="+ Acil-CoA", sale="+ CoA-SH", ec="EC 2.3.1.51", color="#7c3aed", id_rx="rx_agpat"))
-
-    p.append(nodo_libre(5880, 1670, "ÁCIDO FOSFATÍDICO (PA)", "1,2-Diacil-3-P", ea.ACIDO_FOSFATIDICO, "m_der_pa", dx=190, dy=20, detalle="PUNTO DE BIFURCACIÓN CENTRAL"))
-    p.append(reaccion_flecha(6020, 1790, 70, "PAP (Fosfatidato Fosfatasa / Lipina-1)", entra="+ H₂O", sale="+ Pi", ec="EC 3.1.3.4", color="#7c3aed", id_rx="rx_pap"))
-
-    p.append(nodo_libre(5880, 1890, "1,2-Diacilglicerol (DAG)", "DAG", ea.DIACILGLICEROL, "m_der_dag", dx=190, dy=20, detalle="Precursor de TAG y Fosfolípidos"))
-
-    # Bifurcación TAG / Fosfolípidos
+    # Etiqueta de compartimento celular (REL) y marco sutil de membrana del REL
     p.append("""
-    <g transform="translate(6020, 2010)">
-      <path d="M -30 0 C -65 35, -80 65, -80 100" fill="none" stroke="#ea580c" stroke-width="3" marker-end="url(#arrowOrange)"/>
-      <rect x="-250" y="25" width="150" height="40" rx="6" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
-      <text x="-175" y="43" font-family="'Inter', sans-serif" font-size="10.5" font-weight="900" fill="#c2410c" text-anchor="middle">DGAT + Acil-CoA</text>
-      <text x="-175" y="57" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#ea580c" text-anchor="middle">EC 2.3.1.20 (- CoA-SH)</text>
-
-      <path d="M 40 0 C 70 40, 100 70, 100 100" fill="none" stroke="#0284c7" stroke-width="3" marker-end="url(#arrowBlue)"/>
-      <rect x="135" y="25" width="160" height="40" rx="6" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
-      <text x="215" y="43" font-family="'Inter', sans-serif" font-size="10.5" font-weight="900" fill="#0369a1" text-anchor="middle">CPT + CDP-Colina</text>
-      <text x="215" y="57" font-family="'JetBrains Mono', monospace" font-size="8.5" font-weight="700" fill="#0284c7" text-anchor="middle">Vía de Kennedy (Bicapas)</text>
+    <g id="compartimento_rel_via23">
+      <rect x="5886" y="1150" width="392" height="22" rx="11" fill="#f5f3ff" stroke="#7c3aed" stroke-width="1.5"/>
+      <text x="6082" y="1165" font-family="'Inter', sans-serif" font-size="9.8" font-weight="800" fill="#5b21b6" text-anchor="middle">COMPARTIMENTO: Membrana del Retículo Endoplasmático Liso (REL)</text>
+      <rect x="5812" y="1180" width="736" height="1105" rx="14" fill="rgba(245, 243, 255, 0.22)" stroke="#c4b5fd" stroke-width="1.5" stroke-dasharray="7 5"/>
+      <text x="6536" y="1196" font-family="'Inter', sans-serif" font-size="8.8" font-weight="800" fill="#7c3aed" text-anchor="end" opacity="0.85">Membrana del REL</text>
     </g>
     """)
 
-    p.append(nodo_libre(5840, 2120, "Triacilglicerol (TAG)", "Reserva", ea.TRIACILGLICEROL, "m_der_tag_reserva", dx=10, dy=118, detalle="Almacenamiento energético en gotas"))
-    p.append(nodo_libre(6220, 2120, "Fosfatidilcolina (PC)", "Membrana", ea.FOSFATIDILCOLINA, "m_der_pc_membrana", dx=10, dy=126, detalle="Fosfolípido mayoritario de bicapas"))
+    # Dos entradas visuales hacia Glicerol-3-Fosfato (DHAP y Glicerol libre)
+    p.append("""
+    <g id="entradas_g3p">
+      <rect x="5824" y="1192" width="232" height="50" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.6"/>
+      <text x="5940" y="1208" font-family="'Inter', sans-serif" font-size="10.2" font-weight="900" fill="#1d4ed8" text-anchor="middle">DHAP (desde Glucólisis)</text>
+      <text x="5940" y="1222" font-family="'Inter', sans-serif" font-size="8.8" font-weight="700" fill="#0f172a" text-anchor="middle">G3P-DH · + NADH ➔ NAD⁺</text>
+      <text x="5940" y="1235" font-family="'Inter', sans-serif" font-size="8.2" font-weight="700" fill="#2563eb" text-anchor="middle">Vía principal (adipocitos, hígado, riñón)</text>
+
+      <rect x="6074" y="1192" width="232" height="50" rx="8" fill="#fffbeb" stroke="#d97706" stroke-width="1.6"/>
+      <text x="6190" y="1208" font-family="'Inter', sans-serif" font-size="10.2" font-weight="900" fill="#b45309" text-anchor="middle">Glicerol libre</text>
+      <text x="6190" y="1222" font-family="'Inter', sans-serif" font-size="8.8" font-weight="700" fill="#0f172a" text-anchor="middle">Glicerol quinasa · + ATP ➔ ADP</text>
+      <text x="6190" y="1235" font-family="'Inter', sans-serif" font-size="8.2" font-weight="700" fill="#b45309" text-anchor="middle">Solo en hígado y riñón</text>
+
+      <path d="M 5940 1242 C 5940 1262, 5972 1262, 5982 1280" fill="none" stroke="#2563eb" stroke-width="2.4" marker-end="url(#arrowBlue)"/>
+      <path d="M 6190 1242 C 6190 1262, 6034 1262, 6014 1280" fill="none" stroke="#d97706" stroke-width="2.4" marker-end="url(#arrowOrange)"/>
+    </g>
+    """)
+
+    p.append(nodo_libre(5880, 1286, "Glicerol-3-Fosfato", "3C-P", ea.GLICEROL_3_FOSFATO, "m_der_g3p", dx=140, dy=20, detalle="Precursor común (C-3 fosforilado)"))
+    p.append(reaccion_flecha(6020, 1378, 80, "GPAT (Glicerol-3-P Aciltransferasa)", entra="+ Acil-CoA", sale="+ CoA-SH", ec="EC 2.3.1.15", color="#7c3aed", id_rx="rx_gpat"))
+    p.append("""
+    <g id="tag_acilacion_1">
+      <rect x="6102" y="1430" width="114" height="17" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+      <text x="6159" y="1442" font-family="'Inter', sans-serif" font-size="8.8" font-weight="800" fill="#6d28d9" text-anchor="middle">1.ª acilación (C1)</text>
+    </g>
+    """)
+    
+    p.append(nodo_libre(5880, 1464, "Lisofosfatidato (LPA)", "1-Acil", ea.LISOFOSFATIDATO, "m_der_lpa", dx=190, dy=20, detalle="Intermediario monoacilado (sn-1)"))
+    p.append(reaccion_flecha(6020, 1556, 80, "AGPAT (Acilglicerol-P Aciltransferasa)", entra="+ Acil-CoA", sale="+ CoA-SH", ec="EC 2.3.1.51", color="#7c3aed", id_rx="rx_agpat"))
+    p.append("""
+    <g id="tag_acilacion_2">
+      <rect x="6102" y="1608" width="114" height="17" rx="8" fill="#ede9fe" stroke="#7c3aed" stroke-width="1.2"/>
+      <text x="6159" y="1620" font-family="'Inter', sans-serif" font-size="8.8" font-weight="800" fill="#6d28d9" text-anchor="middle">2.ª acilación (C2)</text>
+    </g>
+    """)
+
+    # Llave discreta agrupando el tramo G3P -> LPA -> PA (2 x Aciltransferasas)
+    p.append("""
+    <g id="llave_dos_aciltransferasas">
+      <path d="M 6386 1372 Q 6398 1372 6398 1388 L 6398 1492 Q 6398 1507 6410 1507 Q 6398 1507 6398 1522 L 6398 1626 Q 6398 1642 6386 1642" fill="none" stroke="#7c3aed" stroke-width="2" stroke-linecap="round" opacity="0.82"/>
+      <text x="6418" y="1498" font-family="'Inter', sans-serif" font-size="10" font-weight="900" fill="#6d28d9">2 × Aciltransferasas</text>
+      <text x="6418" y="1512" font-family="'Inter', sans-serif" font-size="8.8" font-weight="700" fill="#475569">G3P ➔ LPA ➔ PA</text>
+      <text x="6418" y="1525" font-family="'Inter', sans-serif" font-size="8.4" font-weight="600" fill="#64748b">(C1 y C2 acilados)</text>
+    </g>
+    """)
+
+    p.append(nodo_libre(5880, 1642, "ÁCIDO FOSFATÍDICO (PA)", "1,2-Diacil-3-P", ea.ACIDO_FOSFATIDICO, "m_der_pa", dx=190, dy=20, detalle="★ PUNTO DE BIFURCACIÓN CENTRAL"))
+    p.append(reaccion_flecha(6020, 1736, 82, "PAP (Fosfatidato Fosfatasa)", entra="+ H₂O", sale="+ Pi", ec="Lipina-1 · EC 3.1.3.4", color="#7c3aed", id_rx="rx_pap"))
+
+    # Bifurcación derecha desde Ácido Fosfatídico (PA): Estrategia 1 (activación del PA con CTP -> CDP-DAG -> PI / Cardiolipina)
+    p.append("""
+    <g id="rama_estrategia1_cdpdag">
+      <rect x="6298" y="1656" width="238" height="22" rx="11" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.5"/>
+      <text x="6417" y="1671" font-family="'Inter', sans-serif" font-size="9.2" font-weight="900" fill="#0f766e" text-anchor="middle">ESTRATEGIA 1 · Activación del PA (CTP)</text>
+
+      <path d="M 6266 1694 L 6397 1694 Q 6417 1694 6417 1714" fill="none" stroke="#0d9488" stroke-width="2.8" marker-end="url(#arrowTeal)"/>
+
+      <g id="rx_cds">
+        <rect x="6300" y="1722" width="234" height="58" rx="8" fill="#f0fdfa" stroke="#0d9488" stroke-width="1.8"/>
+        <text x="6417" y="1740" font-family="'Inter', sans-serif" font-size="10.5" font-weight="900" fill="#0f766e" text-anchor="middle">Citidiltransferasa (CDS)</text>
+        <text x="6402" y="1756" font-family="'Inter', sans-serif" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="end">+ CTP</text>
+        <text x="6417" y="1756" font-family="'Inter', sans-serif" font-size="9.5" font-weight="800" fill="#64748b" text-anchor="middle">➔</text>
+        <text x="6432" y="1756" font-family="'Inter', sans-serif" font-size="9.5" font-weight="800" fill="#059669" text-anchor="start">+ PPᵢ</text>
+        <text x="6417" y="1770" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="700" fill="#475569" text-anchor="middle">EC 2.7.7.41 · Activación lipídica</text>
+      </g>
+
+      <line x1="6417" y1="1780" x2="6417" y2="1808" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arrowTeal)"/>
+
+      <g id="m_der_cdpdag">
+        <rect x="6300" y="1814" width="234" height="46" rx="8" fill="#ccfbf1" stroke="#0f766e" stroke-width="2"/>
+        <text x="6417" y="1833" font-family="'Inter', sans-serif" font-size="10.8" font-weight="900" fill="#134e4a" text-anchor="middle">CDP-Diacilglicerol (CDP-DAG)</text>
+        <text x="6417" y="1849" font-family="'Inter', sans-serif" font-size="8.8" font-weight="700" fill="#0f766e" text-anchor="middle">Intermediario activado con CMP</text>
+      </g>
+
+      <g id="rx_pi_cl">
+        <line x1="6417" y1="1860" x2="6417" y2="1918" stroke="#0d9488" stroke-width="2.6" marker-end="url(#arrowTeal)"/>
+        <text x="6408" y="1884" font-family="'Inter', sans-serif" font-size="9.5" font-weight="800" fill="#dc2626" text-anchor="end">+ Inositol / PG</text>
+        <text x="6408" y="1898" font-family="'Inter', sans-serif" font-size="8.2" font-weight="600" fill="#475569" text-anchor="end">PI / CL sintasas</text>
+        <text x="6426" y="1892" font-family="'Inter', sans-serif" font-size="9.8" font-weight="800" fill="#059669" text-anchor="start">+ CMP</text>
+      </g>
+
+      <g id="m_der_pi_cl">
+        <rect x="6300" y="1926" width="234" height="62" rx="9" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+        <text x="6417" y="1945" font-family="'Inter', sans-serif" font-size="10.5" font-weight="900" fill="#065f46" text-anchor="middle">Fosfatidilinositol (PI)</text>
+        <text x="6417" y="1961" font-family="'Inter', sans-serif" font-size="10.5" font-weight="900" fill="#065f46" text-anchor="middle">Cardiolipina (CL)</text>
+        <text x="6417" y="1977" font-family="'Inter', sans-serif" font-size="8.4" font-weight="700" fill="#047857" text-anchor="middle">Señalización (PI) · MMI (Cardiolipina)</text>
+      </g>
+    </g>
+    """)
+
+    p.append(nodo_libre(5880, 1824, "1,2-Diacilglicerol (DAG)", "DAG", ea.DIACILGLICEROL, "m_der_dag", dx=190, dy=20, detalle="Precursor de TAG y Fosfolípidos (PC/PE)"))
+
+    # Bifurcación inferior desde DAG: TAG / Fosfolípidos (Estrategia 2)
+    p.append("""
+    <g transform="translate(6020, 1930)">
+      <path d="M -22 0 C -40 42, -52 85, -52 148" fill="none" stroke="#ea580c" stroke-width="3" marker-end="url(#arrowOrange)"/>
+      <rect x="-202" y="46" width="140" height="44" rx="7" fill="#fff7ed" stroke="#ea580c" stroke-width="1.8"/>
+      <text x="-132" y="64" font-family="'Inter', sans-serif" font-size="10.2" font-weight="900" fill="#c2410c" text-anchor="middle">DGAT + Acil-CoA</text>
+      <text x="-132" y="79" font-family="'JetBrains Mono', monospace" font-size="8.3" font-weight="700" fill="#ea580c" text-anchor="middle">EC 2.3.1.20 (- CoA-SH)</text>
+
+      <path d="M 40 0 C 70 40, 95 85, 95 148" fill="none" stroke="#0284c7" stroke-width="3" marker-end="url(#arrowBlue)"/>
+      <rect x="118" y="72" width="232" height="58" rx="7" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.8"/>
+      <text x="234" y="88" font-family="'Inter', sans-serif" font-size="9" font-weight="900" fill="#0369a1" text-anchor="middle">ESTRATEGIA 2 · Cabeza polar activada</text>
+      <text x="234" y="104" font-family="'Inter', sans-serif" font-size="10.2" font-weight="900" fill="#0f172a" text-anchor="middle">CPT + CDP-Colina (- CMP)</text>
+      <text x="234" y="118" font-family="'JetBrains Mono', monospace" font-size="8.2" font-weight="700" fill="#0284c7" text-anchor="middle">Vía de Kennedy · PC / PE de bicapas</text>
+    </g>
+    """)
+
+    p.append(nodo_libre(5840, 2092, "Triacilglicerol (TAG)", "Reserva", ea.TRIACILGLICEROL, "m_der_tag_reserva", dx=10, dy=118, detalle="Almacenamiento energético en gotas"))
+    p.append(nodo_libre(6160, 2092, "Fosfatidilcolina (PC)", "Membrana", ea.FOSFATIDILCOLINA, "m_der_pc_membrana", dx=10, dy=134, detalle="Fosfolípido mayoritario de bicapas"))
     p.append('</g>')
 
     # -------------------------------------------------------------------------

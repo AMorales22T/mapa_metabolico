@@ -112,6 +112,26 @@ GLICEROL_ESTRUCTURA = """
 </g>
 """
 
+# Glicerol-3-Fosfato (C-3 fosforilado: H₂C–O–Ⓟ)
+GLICEROL_3_FOSFATO = """
+<g class="mol-glicerol-3-fosfato" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+  <text x="32" y="16" font-family="'Inter', sans-serif" font-size="11" font-weight="800" fill="#2563eb" stroke="none" text-anchor="end">H₂C</text>
+  <line x1="36" y1="12" x2="52" y2="12" />
+  <text x="60" y="16" font-family="'Inter', sans-serif" font-size="11" font-weight="800" fill="#dc2626" stroke="none">OH</text>
+  <line x1="26" y1="20" x2="26" y2="38" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="32" y="46" font-family="'Inter', sans-serif" font-size="11" font-weight="800" fill="#2563eb" stroke="none" text-anchor="end">HC</text>
+  <line x1="36" y1="42" x2="52" y2="42" />
+  <text x="60" y="46" font-family="'Inter', sans-serif" font-size="11" font-weight="800" fill="#dc2626" stroke="none">OH</text>
+  <line x1="26" y1="50" x2="26" y2="68" stroke="#0f172a" stroke-width="2.2"/>
+  <text x="32" y="76" font-family="'Inter', sans-serif" font-size="11" font-weight="800" fill="#2563eb" stroke="none" text-anchor="end">H₂C</text>
+  <line x1="36" y1="72" x2="52" y2="72" />
+  <text x="60" y="76" font-family="'Inter', sans-serif" font-size="12" font-weight="900" fill="#dc2626" stroke="none">O</text>
+  <line x1="72" y1="72" x2="84" y2="72" />
+  <circle cx="98" cy="72" r="13" fill="#ffedd5" stroke="#ea580c" stroke-width="1.8"/>
+  <text x="98" y="76" font-family="'Inter', sans-serif" font-size="11" font-weight="900" fill="#c2410c" stroke="none" text-anchor="middle">Ⓟ</text>
+</g>
+"""
+
 # Lisofosfatidato (LPA / 1-Acil-glicerol-3-P)
 LISOFOSFATIDATO = """
 <g class="mol-lpa" stroke="#0f172a" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
